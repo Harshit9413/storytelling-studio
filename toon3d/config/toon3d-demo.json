@@ -1,0 +1,1016 @@
+{
+ "name": "toon3d-demo",
+ "format": "9:16",
+ "fps": 30,
+ "captions": true,
+ "grade": "none",
+ "fiction_label": "Fictional comedy",
+ "style": {
+  "bg": "#2a2350",
+  "dark": "#15102e",
+  "accent": "#ffc93c",
+  "text": "#ffffff",
+  "muted": "#cfc8ee",
+  "font": "Noto Sans"
+ },
+ "voice": {
+  "engine": "kokoro",
+  "name": "hf_alpha",
+  "speed": 1.14,
+  "lang": "hi",
+  "say": {}
+ },
+ "music": {
+  "palette": "mix:cinematic,comedy",
+  "loudness": -29
+ },
+ "auto_sounds": false,
+ "scenes": [
+  {
+   "id": "meeting",
+   "type": "motion",
+   "page": "motion/office.html",
+   "purpose": "A tea break announced as a board meeting",
+   "mood": "tension",
+   "intensity": 0.7,
+   "transition": "cut",
+   "captions": false,
+   "lines": [
+    {
+     "by": "tall",
+     "text": "Chintu bhai, ek important meeting hai. Chalo!",
+     "say": "चिंटू भाई, एक इम्पॉर्टेन्ट मीटिंग है। चलो!",
+     "pause": 0.3
+    },
+    {
+     "by": "short",
+     "text": "Client meeting hai kya?",
+     "say": "क्लाइंट मीटिंग है क्या?",
+     "pause": 0.45
+    },
+    {
+     "by": "tall",
+     "text": "Nahi bhai, chai break!",
+     "say": "नहीं भाई, चाय ब्रेक!",
+     "pause": 2.35
+    }
+   ],
+   "items": [
+    {
+     "id": "set",
+     "place": "office"
+    },
+    {
+     "id": "l",
+     "cast": "tall",
+     "at": [
+      -0.62,
+      -0.06
+     ],
+     "pose": "type",
+     "face": "serious",
+     "gaze": [
+      -0.62,
+      0.85,
+      0.6
+     ]
+    },
+    {
+     "id": "a",
+     "cast": "short",
+     "at": [
+      0.62,
+      -0.06
+     ],
+     "pose": "type",
+     "face": "neutral",
+     "gaze": [
+      0.62,
+      0.8,
+      0.6
+     ]
+    },
+    {
+     "id": "imp",
+     "kind": "tag",
+     "y": 0.13,
+     "text": "🚨 IMPORTANT MEETING 🚨",
+     "color": "#e8483f",
+     "ink": "#ffffff",
+     "fs": 60,
+     "tilt": -2
+    },
+    {
+     "id": "cb",
+     "kind": "big",
+     "y": 0.1,
+     "text": "CHAI BREAK!",
+     "sub": "(roz ki 7th meeting)",
+     "fs": 172,
+     "fs2": 78
+    },
+    {
+     "id": "npc",
+     "kind": "none"
+    }
+   ],
+   "actions": [
+    {
+     "line": 0,
+     "do": "focus",
+     "cam": [
+      -0.05,
+      1.35,
+      3.9
+     ],
+     "look": [
+      -0.2,
+      1.3,
+      0
+     ],
+     "fov": 34,
+     "seconds": 0,
+     "drift": [
+      0,
+      0,
+      -0.1
+     ],
+     "delay": -0.4
+    },
+    {
+     "line": 0,
+     "do": "pose",
+     "target": "l",
+     "as": "slam",
+     "delay": -0.25,
+     "seconds": 0.22
+    },
+    {
+     "line": 0,
+     "do": "pulse",
+     "target": "l",
+     "seconds": 0.4,
+     "delay": -0.05
+    },
+    {
+     "line": 0,
+     "do": "shake",
+     "power": 0.8,
+     "seconds": 0.45,
+     "delay": -0.02
+    },
+    {
+     "line": 0,
+     "do": "pose",
+     "target": "l",
+     "as": "hips",
+     "delay": 0.12
+    },
+    {
+     "line": 0,
+     "do": "feel",
+     "target": "l",
+     "as": "serious"
+    },
+    {
+     "line": 0,
+     "do": "hold",
+     "target": "l",
+     "as": "gaze",
+     "to": [
+      0.35,
+      1.35,
+      1.5
+     ],
+     "delay": -0.1
+    },
+    {
+     "line": 0,
+     "do": "feel",
+     "target": "a",
+     "as": "surprised",
+     "on": "bhai"
+    },
+    {
+     "line": 0,
+     "do": "focus",
+     "cam": [
+      -0.3,
+      1.52,
+      2.35
+     ],
+     "look": [
+      -0.62,
+      1.62,
+      0
+     ],
+     "fov": 32,
+     "seconds": 0,
+     "drift": [
+      0,
+      0,
+      -0.16
+     ],
+     "on": "important",
+     "delay": -0.12
+    },
+    {
+     "line": 0,
+     "do": "pose",
+     "target": "l",
+     "as": "announce",
+     "on": "important",
+     "seconds": 0.35
+    },
+    {
+     "line": 0,
+     "do": "feel",
+     "target": "l",
+     "as": "proud",
+     "on": "important"
+    },
+    {
+     "line": 0,
+     "do": "hold",
+     "target": "l",
+     "as": "gaze",
+     "to": "cam",
+     "on": "important",
+     "delay": 0.15
+    },
+    {
+     "line": 0,
+     "do": "show",
+     "target": "imp",
+     "on": "important"
+    },
+    {
+     "line": 0,
+     "do": "hold",
+     "target": "l",
+     "as": "gaze",
+     "to": [
+      0.35,
+      1.35,
+      1.5
+     ],
+     "on": "Chalo"
+    },
+    {
+     "line": 0,
+     "do": "hide",
+     "target": "imp",
+     "part": 1,
+     "delay": 0.1
+    },
+    {
+     "line": 1,
+     "do": "focus",
+     "cam": [
+      0.34,
+      1.12,
+      1.95
+     ],
+     "look": [
+      0.62,
+      1.2,
+      0
+     ],
+     "fov": 32,
+     "seconds": 0,
+     "drift": [
+      0,
+      0,
+      -0.1
+     ],
+     "delay": -0.12
+    },
+    {
+     "line": 1,
+     "do": "pose",
+     "target": "a",
+     "as": "think",
+     "delay": -0.1
+    },
+    {
+     "line": 1,
+     "do": "feel",
+     "target": "a",
+     "as": "confused"
+    },
+    {
+     "line": 2,
+     "do": "focus",
+     "cam": [
+      -0.32,
+      1.58,
+      2.15
+     ],
+     "look": [
+      -0.62,
+      1.66,
+      0
+     ],
+     "fov": 31,
+     "seconds": 0,
+     "drift": [
+      0,
+      0,
+      -0.12
+     ],
+     "delay": -0.2
+    },
+    {
+     "line": 2,
+     "do": "feel",
+     "target": "l",
+     "as": "sly",
+     "delay": -0.3
+    },
+    {
+     "line": 2,
+     "do": "pose",
+     "target": "l",
+     "as": "crossed",
+     "delay": -0.3
+    },
+    {
+     "line": 2,
+     "do": "feel",
+     "target": "l",
+     "as": "happy",
+     "on": "chai"
+    },
+    {
+     "line": 2,
+     "do": "pose",
+     "target": "l",
+     "as": "present",
+     "on": "chai"
+    },
+    {
+     "line": 2,
+     "do": "show",
+     "target": "cb",
+     "on": "chai"
+    },
+    {
+     "line": 2,
+     "do": "shake",
+     "power": 0.9,
+     "seconds": 0.45,
+     "on": "chai"
+    },
+    {
+     "line": 2,
+     "do": "focus",
+     "cam": [
+      0.3,
+      1.18,
+      2.2
+     ],
+     "look": [
+      0.62,
+      1.08,
+      0.2
+     ],
+     "fov": 33,
+     "seconds": 0,
+     "drift": [
+      0,
+      0,
+      -0.1
+     ],
+     "part": 1,
+     "delay": 0.05
+    },
+    {
+     "line": 2,
+     "do": "feel",
+     "target": "a",
+     "as": "shock",
+     "part": 1,
+     "delay": 0.05,
+     "seconds": 0.2
+    },
+    {
+     "line": 2,
+     "do": "hide",
+     "target": "cb",
+     "part": 1,
+     "delay": -0.12
+    },
+    {
+     "line": 2,
+     "do": "pose",
+     "target": "a",
+     "as": "slam",
+     "part": 1,
+     "delay": 0.42,
+     "seconds": 0.2
+    },
+    {
+     "line": 2,
+     "do": "change",
+     "target": "lapA",
+     "to": 0,
+     "part": 1,
+     "delay": 0.5,
+     "seconds": 0.12
+    },
+    {
+     "line": 2,
+     "do": "shake",
+     "power": 1.1,
+     "seconds": 0.45,
+     "part": 1,
+     "delay": 0.6
+    },
+    {
+     "line": 2,
+     "do": "feel",
+     "target": "a",
+     "as": "laugh",
+     "part": 1,
+     "delay": 0.6
+    },
+    {
+     "line": 2,
+     "do": "pose",
+     "target": "a",
+     "as": "cheer",
+     "part": 1,
+     "delay": 0.85,
+     "seconds": 0.25
+    },
+    {
+     "line": 2,
+     "do": "pulse",
+     "target": "a",
+     "seconds": 0.35,
+     "part": 1,
+     "delay": 0.85
+    },
+    {
+     "line": 2,
+     "do": "focus",
+     "cam": [
+      0,
+      1.35,
+      5.6
+     ],
+     "look": [
+      0,
+      1.0,
+      0
+     ],
+     "fov": 34,
+     "seconds": 0,
+     "drift": [
+      0,
+      0,
+      -0.06
+     ],
+     "part": 1,
+     "delay": 1.22
+    },
+    {
+     "line": 2,
+     "do": "change",
+     "target": "chairL",
+     "to": 0,
+     "part": 1,
+     "delay": 1.2
+    },
+    {
+     "line": 2,
+     "do": "change",
+     "target": "npc",
+     "to": 1,
+     "part": 1,
+     "delay": 1.5,
+     "seconds": 0.1
+    },
+    {
+     "line": 2,
+     "do": "change",
+     "target": "lapL",
+     "to": 0,
+     "part": 1,
+     "delay": 1.2,
+     "seconds": 0.1
+    },
+    {
+     "line": 2,
+     "do": "pose",
+     "target": "l",
+     "as": "idle",
+     "part": 1,
+     "delay": 1.15,
+     "seconds": 0.1
+    },
+    {
+     "line": 2,
+     "do": "pose",
+     "target": "a",
+     "as": "idle",
+     "part": 1,
+     "delay": 1.2,
+     "seconds": 0.1
+    },
+    {
+     "line": 2,
+     "do": "move",
+     "target": "l",
+     "at": [
+      -2.6,
+      -0.12
+     ],
+     "seconds": 1.25,
+     "part": 1,
+     "delay": 1.3800000000000001,
+     "rot": -90
+    },
+    {
+     "line": 2,
+     "do": "move",
+     "target": "a",
+     "at": [
+      -1.75,
+      -0.12
+     ],
+     "seconds": 1.3,
+     "part": 1,
+     "delay": 1.4000000000000001,
+     "rot": -90
+    },
+    {
+     "line": 2,
+     "do": "hold",
+     "target": "l",
+     "as": "gaze",
+     "to": [
+      -4,
+      1.5,
+      0.5
+     ],
+     "part": 1,
+     "delay": 1.2
+    },
+    {
+     "line": 2,
+     "do": "hold",
+     "target": "a",
+     "as": "gaze",
+     "to": [
+      -4,
+      1.3,
+      0.5
+     ],
+     "part": 1,
+     "delay": 1.2
+    }
+   ],
+   "sounds": [
+    {
+     "line": 0,
+     "sound": "thud",
+     "why": "he hits the desk and stands up",
+     "delay": -0.05
+    },
+    {
+     "line": 0,
+     "sound": "sting",
+     "why": "the meeting is announced like a drama",
+     "on": "important",
+     "gain": -6
+    },
+    {
+     "line": 1,
+     "sound": "slide-up",
+     "why": "Chintu wonders",
+     "gain": -6,
+     "part": 0.8
+    },
+    {
+     "line": 2,
+     "sound": "rimshot",
+     "why": "the reveal: cigarette break",
+     "on": "chai",
+     "delay": 0.75,
+     "gain": -2
+    },
+    {
+     "line": 2,
+     "sound": "impact",
+     "why": "laptop slammed shut",
+     "part": 1,
+     "delay": 0.58,
+     "gain": -3
+    },
+    {
+     "line": 2,
+     "sound": "boing",
+     "why": "he jumps up",
+     "part": 1,
+     "delay": 0.88
+    },
+    {
+     "line": 2,
+     "sound": "footsteps",
+     "why": "both run out",
+     "part": 1,
+     "delay": 1.3,
+     "gain": 5
+    },
+    {
+     "line": 2,
+     "sound": "whoosh",
+     "why": "they are gone",
+     "part": 1,
+     "delay": 1.75
+    }
+   ],
+   "ambience": {
+    "sound": "office",
+    "why": "the same office"
+   }
+  },
+  {
+   "id": "manager",
+   "type": "motion",
+   "page": "motion/office.html",
+   "purpose": "The manager does not believe the break story",
+   "mood": "tension",
+   "intensity": 0.6,
+   "transition": "cut",
+   "captions": false,
+   "lead": 1.2,
+   "music_cuts": [
+    [
+     1,
+     1,
+     1.2,
+     0.05
+    ]
+   ],
+   "lines": [
+    {
+     "by": "boss",
+     "text": "Kaam complete hua?",
+     "say": "काम कम्प्लीट हुआ?",
+     "pause": 0.4
+    },
+    {
+     "by": "tall",
+     "text": "Sir, networking complete!",
+     "say": "सर, नेटवर्किंग कम्प्लीट!",
+     "pause": 1.8
+    }
+   ],
+   "items": [
+    {
+     "id": "set",
+     "place": "office"
+    },
+    {
+     "id": "l",
+     "cast": "tall",
+     "at": [
+      -0.72,
+      1.0
+     ],
+     "pose": "tiptoe",
+     "face": "worried"
+    },
+    {
+     "id": "a",
+     "cast": "short",
+     "at": [
+      -0.18,
+      1.05
+     ],
+     "pose": "tiptoe",
+     "face": "worried"
+    },
+    {
+     "id": "b",
+     "cast": "boss",
+     "at": [
+      0.52,
+      0.42
+     ],
+     "pose": "villain",
+     "face": "serious"
+    },
+    {
+     "id": "doc",
+     "kind": "doc",
+     "y": 0.105,
+     "text": "WILD OFFICE",
+     "fs": 84
+    },
+    {
+     "id": "reg",
+     "kind": "reg",
+     "y": 0.075,
+     "text": "ATTENDANCE",
+     "color": "#ff6b57",
+     "rows": [
+      [
+       "Kaam",
+       "❌"
+      ],
+      [
+       "Chai",
+       "✅"
+      ]
+     ]
+    }
+   ],
+   "actions": [
+    {
+     "line": 0,
+     "do": "focus",
+     "cam": [
+      -0.12,
+      1.35,
+      6.4
+     ],
+     "look": [
+      -0.12,
+      1.12,
+      1
+     ],
+     "fov": 34,
+     "seconds": 0,
+     "delay": -3
+    },
+    {
+     "line": 0,
+     "do": "change",
+     "target": "front",
+     "to": 0,
+     "seconds": 0.01,
+     "delay": -3
+    },
+    {
+     "line": 0,
+     "do": "change",
+     "target": "bdesk",
+     "to": 1,
+     "seconds": 0.01,
+     "delay": -3
+    },
+    {
+     "line": 0,
+     "do": "change",
+     "target": "hide",
+     "to": 1,
+     "seconds": 0.01,
+     "delay": -3
+    },
+    {
+     "line": 0,
+     "do": "change",
+     "target": "pigeon",
+     "to": 1,
+     "seconds": 0.01,
+     "delay": -3
+    },
+    {
+     "line": 0,
+     "do": "change",
+     "target": "bush",
+     "to": 0.28,
+     "seconds": 0.01,
+     "delay": -3
+    },
+    {
+     "line": 0,
+     "do": "show",
+     "target": "doc",
+     "delay": -1
+    },
+    {
+     "line": 0,
+     "do": "hide",
+     "target": "doc",
+     "delay": -0.1
+    },
+    {
+     "line": 0,
+     "do": "change",
+     "target": "bush",
+     "to": 1,
+     "seconds": 0.4,
+     "delay": -0.2
+    },
+    {
+     "line": 0,
+     "do": "change",
+     "target": "hide",
+     "to": 0,
+     "seconds": 0.01,
+     "delay": -0.1
+    },
+    {
+     "line": 0,
+     "do": "change",
+     "target": "bars",
+     "to": 1,
+     "seconds": 0.2
+    },
+    {
+     "line": 0,
+     "do": "change",
+     "target": "alarm",
+     "to": 1,
+     "seconds": 0.2
+    },
+    {
+     "line": 0,
+     "do": "change",
+     "target": "b-tw",
+     "to": 1,
+     "seconds": 0.01
+    },
+    {
+     "line": 1,
+     "do": "change",
+     "target": "bars",
+     "to": 0,
+     "seconds": 0.2,
+     "delay": -0.1
+    },
+    {
+     "line": 1,
+     "do": "change",
+     "target": "alarm",
+     "to": 0,
+     "seconds": 0.1,
+     "delay": -0.1
+    },
+    {
+     "line": 1,
+     "do": "pose",
+     "target": "l",
+     "as": "salute"
+    },
+    {
+     "line": 1,
+     "do": "feel",
+     "target": "l",
+     "as": "proud"
+    },
+    {
+     "line": 1,
+     "do": "show",
+     "target": "reg",
+     "part": 1
+    },
+    {
+     "line": 1,
+     "do": "change",
+     "target": "b-fume",
+     "to": 1,
+     "seconds": 0.4,
+     "part": 1
+    },
+    {
+     "line": 1,
+     "do": "change",
+     "target": "a-ears",
+     "to": 1,
+     "seconds": 0.4,
+     "part": 1
+    },
+    {
+     "line": 1,
+     "do": "change",
+     "target": "tumble",
+     "to": 1,
+     "seconds": 1.4,
+     "part": 1,
+     "delay": 0.2
+    },
+    {
+     "line": 1,
+     "do": "change",
+     "target": "poof",
+     "to": 1,
+     "seconds": 0.8,
+     "part": 1,
+     "delay": 0.9,
+     "at": [
+      -0.18,
+      0.95,
+      1.15
+     ]
+    },
+    {
+     "line": 1,
+     "do": "change",
+     "target": "a-on",
+     "to": 0,
+     "seconds": 0.01,
+     "part": 1,
+     "delay": 0.98
+    }
+   ],
+   "sounds": [
+    {
+     "line": 1,
+     "sound": "impact",
+     "why": "the manager is not amused",
+     "gain": -6,
+     "part": 1
+    }
+   ]
+  }
+ ],
+ "cast": {
+  "tall": {
+   "name": "Rocky",
+   "real_person": false,
+   "art": "soft",
+   "voice": "hm_omega",
+   "speed": 1.14,
+   "traits": [
+    "fictional"
+   ],
+   "look": {
+    "skin": "#8d5a3c",
+    "face": "oval",
+    "build": "medium",
+    "brows": "thick",
+    "beard": "beard",
+    "hair": {
+     "style": "short",
+     "color": "#17130f"
+    },
+    "outfit": {
+     "kind": "hoodie",
+     "color": "#5a2d82",
+     "accent": "#c9ced8",
+     "legs": "#3a4a6b"
+    }
+   }
+  },
+  "short": {
+   "name": "Chintu",
+   "real_person": false,
+   "art": "soft",
+   "voice": "hm_psi",
+   "speed": 1.17,
+   "traits": [
+    "fictional"
+   ],
+   "look": {
+    "skin": "#c98f66",
+    "face": "oval",
+    "build": "slim",
+    "brows": "thick",
+    "beard": "none",
+    "hair": {
+     "style": "side-part",
+     "color": "#120f10"
+    },
+    "outfit": {
+     "kind": "suit",
+     "color": "#1f7a5c",
+     "accent": "#16295c",
+     "legs": "#223f7c"
+    }
+   }
+  },
+  "boss": {
+   "name": "Manager",
+   "real_person": false,
+   "art": "soft",
+   "voice": "hm_psi",
+   "speed": 0.98,
+   "traits": [
+    "fictional",
+    "has heard every excuse"
+   ],
+   "look": {
+    "skin": "#b57d58",
+    "face": "round",
+    "build": "broad",
+    "glasses": "square",
+    "beard": "moustache",
+    "hair": {
+     "style": "bald",
+     "color": "#5b5652"
+    },
+    "outfit": {
+     "kind": "shirt",
+     "color": "#7d2238",
+     "accent": "#ffffff",
+     "legs": "#2a2a33"
+    }
+   }
+  }
+ }
+}

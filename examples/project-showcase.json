@@ -1,0 +1,17 @@
+{
+  "name": "studio-showcase", "format": "16:9", "captions": true,
+  "style": { "bg": "#12302b", "dark": "#081a17", "accent": "#5eead4", "text": "#ffffff", "muted": "#b6d6cf", "font": "Noto Sans" },
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 1.0, "lang": "en-us" },
+  "music": { "palette": "technology", "loudness": -30 },
+  "scenes": [
+    { "id": "problem", "type": "motion", "purpose": "One change usually means doing everything again", "mood": "curious",
+      "lines": [ "One small change to a video, and everything is made again.", "Unless every part is kept on its own." ],
+      "items": [ { "id": "p", "label": "Pictures", "icon": "eye", "at": [0.2, 0.35] }, { "id": "v", "label": "Voice", "icon": "chat", "at": [0.5, 0.35] }, { "id": "m", "label": "Music", "icon": "play", "at": [0.8, 0.35] }, { "id": "f", "label": "Video", "icon": "check", "at": [0.5, 0.85] } ],
+      "edges": [ { "from": "p", "to": "f" }, { "from": "v", "to": "f" }, { "from": "m", "to": "f" } ],
+      "actions": [ { "line": 0, "on": "everything", "do": "pulse", "target": ["p", "v", "m", "f"] }, { "line": 1, "on": "kept", "do": "mark", "target": "p", "ok": true }, { "line": 1, "on": "own", "do": "mark", "target": "v", "ok": true }, { "line": 1, "on": "own", "delay": 0.5, "do": "send", "from": "m", "to": "f", "label": "new music" } ] },
+    { "id": "look", "type": "terminal", "purpose": "The real program looks at a project", "mood": "explain", "label": "It looks at the project first",
+      "lines": [ "The studio first looks at your project, and says how it can be filmed." ],
+      "commands": [ { "line": 0, "run": "cd ~/.claude/skills/storytelling-studio && python3 scripts/detect.py . | head -14", "show": "python3 scripts/detect.py ." } ] },
+    { "id": "end", "type": "card", "purpose": "The result", "mood": "resolve", "transition": "dissolve", "title": "One instruction in, one video out", "lines": [ "One instruction in. One finished video out." ] }
+  ]
+}

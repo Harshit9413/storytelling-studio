@@ -1,0 +1,3 @@
+#!/bin/bash
+# the studio's video.py on the graphics chip: scripts/v.sh STAGE CONFIG [SCENE ...]; another script: PY=scripts/x.py scripts/v.sh ...
+cd "$(dirname "$0")/.."; exec uv run -q --with pillow --with numpy --with soundfile --with kokoro-onnx --with faster-whisper --with playwright python "${PY:-scripts/studio3d.py}" "$@"

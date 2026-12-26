@@ -1,0 +1,30 @@
+{
+  "name": "rahul-ceo", "format": "9:16", "fps": 30, "captions": true, "fiction_label": "Fictional comedy",
+  "style": { "bg": "#3b2a6b", "dark": "#1d1238", "accent": "#ffd21f", "text": "#ffffff", "muted": "#d8ccf5", "font": "Noto Sans" },
+  "voice": { "engine": "kokoro", "name": "hf_alpha", "speed": 1.05, "lang": "hi" },
+  "music": { "palette": "comedy", "loudness": -29 },
+  "cast": {
+    "rahul": { "name": "Rahul", "real_person": false, "art": "cartoon", "voice": "hm_omega", "speed": 1.1, "traits": ["always late", "gets angry over small things", "acts like a CEO", "never pays for food"],
+      "look": { "skin": "#c68b5f", "face": "oval", "build": "medium", "hair": { "style": "side-part", "color": "#1c1714" }, "brows": "thick", "beard": "stubble", "glasses": "square", "outfit": { "kind": "suit", "color": "#1f3b73", "accent": "#d4142a" } } },
+    "neha": { "name": "Neha", "real_person": false, "art": "cartoon", "voice": "hf_beta", "look": { "skin": "#d9a27a", "face": "round", "build": "slim", "hair": { "style": "long", "color": "#2a1a14" }, "outfit": { "kind": "kurta", "color": "#e76f51", "accent": "#ffe8a3" } } }
+  },
+  "scenes": [
+    { "id": "intro", "type": "motion", "purpose": "Meet the man and his ego", "mood": "curious",
+      "lines": [ { "text": "Miliye Rahul se. Office mein intern, dimaag mein CEO!", "say": "मिलिए राहुल से। ऑफिस में इंटर्न, दिमाग में सीईओ!", "pause": 0.6 } ],
+      "items": [ { "id": "bg", "kind": "backdrop", "place": "rays" }, { "id": "r", "kind": "character", "cast": "rahul", "name": "Rahul", "at": [0.5, 0.63], "size": 1.7, "face": "smug", "pose": "hips" }, { "id": "job", "kind": "burst", "text": "CEO?!", "at": [0.5, 0.14] } ],
+      "actions": [ { "line": 0, "do": "show", "target": "r", "sound": false }, { "line": 0, "on": "CEO", "do": "show", "target": "job", "sound": false }, { "line": 0, "on": "CEO", "do": "feel", "target": "r", "as": "happy" }, { "line": 0, "on": "dimaag", "do": "pose", "target": "r", "as": "crossed" } ],
+      "sounds": [ { "line": 0, "sound": "boing", "why": "Rahul jumps in" }, { "line": 0, "on": "CEO", "sound": "ding", "why": "the CEO label bursts" } ] },
+    { "id": "late", "type": "motion", "purpose": "He is late and blames the meeting", "mood": "tension", "transition": "slideleft",
+      "lines": [ { "text": "Meeting das baje thi. Rahul aaya baarah baje.", "say": "मीटिंग दस बजे थी। राहुल आया बारह बजे।", "pause": 0.4 }, { "by": "rahul", "text": "Meri permission ke bina meeting kisne rakhi?!", "say": "मेरी परमिशन के बिना मीटिंग किसने रखी?", "pause": 0.7 } ],
+      "items": [ { "id": "bg", "kind": "backdrop", "place": "office", "color": "#4b6a88" }, { "id": "n", "kind": "character", "cast": "neha", "at": [0.26, 0.64], "size": 1.4, "face": "neutral", "pose": "crossed" }, { "id": "r", "kind": "character", "cast": "rahul", "at": [0.97, 0.62], "size": 1.55, "prop": "briefcase", "face": "smug", "over": true } ],
+      "actions": [ { "line": 0, "on": "Rahul", "do": "show", "target": "r", "sound": false }, { "line": 0, "on": "Rahul", "do": "move", "target": "r", "at": [0.72, 0.62], "seconds": 1.6, "sound": false }, { "line": 0, "on": "baarah", "do": "feel", "target": "n", "as": "confused" },
+        { "line": 1, "do": "feel", "target": "r", "as": "furious" }, { "line": 1, "do": "pose", "target": "r", "as": "point", "flip": true }, { "line": 1, "do": "focus", "target": "r", "seconds": 0.3, "zoom": 1.45, "keep": true }, { "line": 1, "do": "shake" }, { "line": 1, "on": "kisne", "do": "feel", "target": "n", "as": "surprised" } ],
+      "sounds": [ { "line": 0, "on": "Rahul", "sound": "footsteps", "why": "he walks in" }, { "line": 1, "sound": "sting", "gain": -3, "why": "the dramatic zoom on his face" } ], "ambience": { "sound": "office", "why": "an office" } },
+    { "id": "bill", "type": "motion", "purpose": "Punchline: the bill comes, he is gone", "mood": "reveal", "intensity": 0.6, "transition": "circleopen",
+      "lines": [ { "text": "Phir restaurant mein bill aaya.", "say": "फिर रेस्टोरेंट में बिल आया।", "pause": 0.5 }, { "by": "neha", "text": "Rahul? Rahul?!", "say": "राहुल? राहुल!", "pause": 0.6 }, { "text": "Bill aate hi, CEO sahab offline ho gaye!", "say": "बिल आते ही, सीईओ साहब ऑफलाइन हो गए!", "pause": 1.4 } ],
+      "items": [ { "id": "bg", "kind": "backdrop", "place": "restaurant", "color": "#6b3f3a" }, { "id": "n", "kind": "character", "cast": "neha", "at": [0.26, 0.64], "size": 1.4, "face": "happy" }, { "id": "r", "kind": "character", "cast": "rahul", "at": [0.73, 0.62], "size": 1.5, "face": "laugh", "pose": "cheer" }, { "id": "b", "label": "Bill: ₹4,850", "icon": "doc", "at": [0.5, 0.17] }, { "id": "off", "kind": "burst", "text": "OFFLINE", "at": [0.72, 0.56], "size": 0.8, "over": true } ],
+      "actions": [ { "line": 0, "on": "bill", "do": "show", "target": "b", "sound": false }, { "line": 0, "on": "aaya", "do": "feel", "target": "r", "as": "surprised" }, { "line": 0, "on": "aaya", "delay": 0.5, "do": "hide", "target": "r", "seconds": 0.15 },
+        { "line": 1, "do": "feel", "target": "n", "as": "confused" }, { "line": 1, "do": "say", "target": "n", "label": "Rahul?!" }, { "line": 2, "on": "offline", "do": "show", "target": "off", "sound": false }, { "line": 2, "on": "offline", "do": "feel", "target": "n", "as": "angry" }, { "line": 2, "on": "offline", "do": "pose", "target": "n", "as": "facepalm" } ],
+      "sounds": [ { "line": 0, "on": "bill", "sound": "ding", "why": "the bill arrives" }, { "line": 0, "on": "aaya", "delay": 0.5, "sound": "vanish", "why": "Rahul disappears" }, { "line": 2, "part": 1, "delay": 0.1, "sound": "rimshot", "why": "after the punchline" } ], "ambience": { "sound": "restaurant", "gain": -36, "why": "a restaurant" } }
+  ]
+}

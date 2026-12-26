@@ -1,0 +1,28 @@
+{
+  "name": "voyager", "format": "16:9", "captions": true, "grade": "film",
+  "style": { "bg": "#0a1024", "dark": "#03050c", "accent": "#e9c46a", "text": "#f5f1e6", "muted": "#9aa5bd", "font": "Noto Sans" },
+  "voice": { "engine": "kokoro", "name": "am_michael", "speed": 0.92, "lang": "en-us" },
+  "music": { "palette": "cinematic", "loudness": -27 },
+  "scenes": [
+    { "id": "alone", "type": "motion", "purpose": "Something small, very far away", "mood": "calm", "captions": true,
+      "lines": [ { "text": "Somewhere beyond the planets, a machine is still flying.", "pause": 1.2 } ],
+      "items": [ { "id": "stars", "kind": "particles", "count": 140, "at": [0.5, 0.5], "width": 1, "height": 1, "size": 0.5, "color": "#cfd8ea" }, { "id": "v", "label": "Voyager 1", "shape": "iso", "size": 0.8, "at": [0.25, 0.55] } ],
+      "actions": [ { "line": 0, "on": "machine", "do": "show", "target": "v", "sound": false }, { "line": 0, "on": "flying", "do": "move", "target": "v", "at": [0.7, 0.42], "seconds": 6, "sound": false }, { "line": 0, "on": "machine", "do": "focus", "target": "v", "seconds": 4, "zoom": 1.25, "keep": true } ],
+      "sounds": [ { "line": 0, "on": "machine", "sound": "heartbeat", "gain": -6, "why": "it is still alive" } ], "ambience": { "sound": "hum", "gain": -40, "why": "inside the emptiness" } },
+    { "id": "years", "type": "motion", "purpose": "How long the journey is", "mood": "tension", "transition": "dissolve", "claims": ["c1", "c2"],
+      "lines": [ "It left Earth in 1977.", { "text": "It passed Jupiter, then Saturn. And it kept going.", "pause": 0.7 }, { "text": "In 2012, it crossed into the space between the stars.", "pause": 1.0 } ],
+      "items": [ { "id": "t", "kind": "timeline", "rows": [ ["1977", "Leaves Earth"], ["1979", "Jupiter"], ["1980", "Saturn"], ["2012", "Interstellar space"] ], "at": [0.5, 0.5] } ],
+      "actions": [ { "line": 0, "on": "1977", "do": "step", "target": "t" }, { "line": 1, "on": "Jupiter", "do": "step", "target": "t" }, { "line": 1, "on": "Saturn", "do": "step", "target": "t" }, { "line": 2, "on": "2012", "do": "step", "target": "t" } ],
+      "sounds": [ { "line": 2, "on": "crossed", "sound": "riser", "gain": -4, "why": "leads into the revelation" } ] },
+    { "id": "record", "type": "motion", "purpose": "The turn: it carries us", "mood": "reveal", "transition": "fadewhite", "claims": ["c3"],
+      "lines": [ { "text": "On its side is a golden record. Our music. Our voices.", "pause": 0.8 }, { "text": "A hello, for someone we will never meet.", "pause": 1.6 } ],
+      "items": [ { "id": "disc", "label": "Golden Record", "icon": "globe", "shape": "circle", "size": 1.5, "at": [0.3, 0.5] }, { "id": "m", "label": "Music", "icon": "play", "at": [0.72, 0.25] }, { "id": "h", "label": "Voices", "icon": "chat", "at": [0.72, 0.75] } ],
+      "edges": [ { "from": "disc", "to": "m" }, { "from": "disc", "to": "h" } ],
+      "actions": [ { "line": 0, "on": "golden", "do": "pulse", "target": "disc" }, { "line": 0, "on": "music", "do": "show", "target": "m" }, { "line": 0, "on": "music", "do": "connect", "from": "disc", "to": "m", "sound": false }, { "line": 0, "on": "voices", "do": "show", "target": "h" }, { "line": 0, "on": "voices", "do": "connect", "from": "disc", "to": "h", "sound": false }, { "line": 1, "on": "hello", "do": "focus", "target": "disc", "seconds": 3 } ],
+      "sounds": [ { "line": 0, "sound": "impact", "gain": -4, "why": "the revelation" } ] },
+    { "id": "end", "type": "motion", "purpose": "The opening again, with meaning", "mood": "resolve", "transition": "dissolve", "captions": false,
+      "lines": [ { "text": "It is not lost. It is our longest letter.", "pause": 2.0 } ],
+      "items": [ { "id": "stars", "kind": "particles", "count": 140, "at": [0.5, 0.5], "width": 1, "height": 1, "size": 0.5, "color": "#cfd8ea", "over": true }, { "id": "w", "kind": "text", "text": "Our longest letter.", "accent": ["letter"], "size": 1.2, "at": [0.5, 0.5] } ],
+      "actions": [ { "line": 0, "on": "our", "do": "show", "target": "w", "sound": false } ] }
+  ]
+}

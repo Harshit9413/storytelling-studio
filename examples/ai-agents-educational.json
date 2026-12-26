@@ -1,0 +1,40 @@
+{
+  "name": "ai-agents", "format": "16:9", "fps": 30, "captions": true,
+  "style": { "bg": "#14213d", "dark": "#0b1222", "accent": "#fca311", "text": "#ffffff", "muted": "#b8c4dc", "font": "Noto Sans" },
+  "voice": { "engine": "kokoro", "name": "af_heart", "speed": 0.98, "lang": "en-us" },
+  "music": { "palette": "educational", "loudness": -30 },
+  "scenes": [
+    { "id": "hook", "type": "motion", "purpose": "Open a question: answering is not doing", "mood": "curious",
+      "lines": [ { "text": "Ask a chatbot to book a table, and it tells you how.", "pause": 0.5 }, { "text": "Ask an agent, and the table is booked.", "pause": 0.9 } ],
+      "items": [
+        { "id": "you", "label": "You", "icon": "person", "shape": "circle", "at": [0.12, 0.5] },
+        { "id": "bot", "label": "Chatbot", "icon": "chat", "at": [0.5, 0.2], "color": "#8ecae6" }, { "id": "words", "label": "Instructions", "icon": "doc", "at": [0.85, 0.2], "color": "#8ecae6" },
+        { "id": "agent", "label": "Agent", "icon": "spark", "at": [0.5, 0.78] }, { "id": "table", "label": "Table booked", "icon": "check", "at": [0.85, 0.78] } ],
+      "edges": [ { "from": "you", "to": "bot" }, { "from": "bot", "to": "words" }, { "from": "you", "to": "agent" }, { "from": "agent", "to": "table" } ],
+      "actions": [
+        { "line": 0, "on": "chatbot", "do": "show", "target": "bot" }, { "line": 0, "on": "chatbot", "delay": 0.4, "do": "connect", "from": "you", "to": "bot" },
+        { "line": 0, "on": "tells", "do": "show", "target": "words" }, { "line": 0, "on": "tells", "delay": 0.2, "do": "connect", "from": "bot", "to": "words" },
+        { "line": 1, "on": "agent", "do": "show", "target": "agent" }, { "line": 1, "on": "agent", "delay": 0.3, "do": "connect", "from": "you", "to": "agent" },
+        { "line": 1, "on": "table", "do": "show", "target": "table" }, { "line": 1, "on": "table", "do": "connect", "from": "agent", "to": "table" }, { "line": 1, "on": "booked", "delay": 0.2, "do": "mark", "target": "table", "ok": true } ] },
+    { "id": "loop", "type": "motion", "purpose": "Show the loop: task, plan, tool, result, answer", "title": "Inside an agent", "mood": "explain", "transition": "smoothleft",
+      "lines": [ "It starts with a task.", "The agent thinks, and writes a plan.", { "text": "Then it uses a tool, and reads what comes back.", "pause": 0.5 }, "If that is not enough, it tries again. When it is, you get the answer." ],
+      "items": [
+        { "id": "task", "label": "Task", "icon": "task", "at": [0.1, 0.62] }, { "id": "agent", "label": "Agent", "icon": "spark", "size": 1.35, "at": [0.42, 0.62] },
+        { "id": "plan", "kind": "list", "rows": ["Find places", "Check times", "Book"], "at": [0.42, 0.16] },
+        { "id": "tool", "label": "Search tool", "icon": "tool", "at": [0.84, 0.3], "color": "#8ecae6" }, { "id": "answer", "label": "Answer", "icon": "check", "at": [0.84, 0.86], "color": "#90be6d" } ],
+      "edges": [ { "from": "task", "to": "agent" }, { "from": "agent", "to": "tool" }, { "from": "tool", "to": "agent" }, { "from": "agent", "to": "answer" } ],
+      "actions": [
+        { "line": 0, "on": "task", "do": "show", "target": "task" }, { "line": 0, "on": "task", "delay": 0.3, "do": "connect", "from": "task", "to": "agent" }, { "line": 1, "do": "send", "from": "task", "to": "agent", "label": "book a table" },
+        { "line": 1, "on": "thinks", "delay": 0.4, "do": "think", "target": "agent" }, { "line": 1, "on": "plan", "do": "show", "target": "plan" },
+        { "line": 2, "on": "tool", "do": "show", "target": "tool" }, { "line": 2, "on": "tool", "delay": 0.2, "do": "connect", "from": "agent", "to": "tool" }, { "line": 2, "on": "tool", "delay": 0.7, "do": "send", "from": "agent", "to": "tool", "label": "places near me" },
+        { "line": 2, "on": "comes", "delay": 0.3, "do": "connect", "from": "tool", "to": "agent" }, { "line": 2, "on": "comes", "delay": 0.7, "do": "send", "from": "tool", "to": "agent", "label": "3 results", "color": "#8ecae6" }, { "line": 2, "on": "back", "do": "step", "target": "plan", "delay": 0.8 },
+        { "line": 3, "on": "tries", "do": "send", "from": "agent", "to": "tool", "label": "free at 8?" }, { "line": 3, "on": "again", "delay": 0.6, "do": "send", "from": "tool", "to": "agent", "label": "yes", "color": "#8ecae6" }, { "line": 3, "on": "again", "delay": 1.0, "do": "step", "target": "plan" },
+        { "line": 3, "on": "answer", "do": "step", "target": "plan" }, { "line": 3, "on": "answer", "delay": -0.5, "do": "show", "target": "answer" }, { "line": 3, "on": "answer", "delay": -0.3, "do": "connect", "from": "agent", "to": "answer" }, { "line": 3, "on": "answer", "do": "send", "from": "agent", "to": "answer", "label": "booked, 8 pm", "color": "#90be6d" } ],
+      "sounds": [ { "line": 3, "on": "answer", "delay": 1.1, "sound": "chime", "why": "the answer arrives" } ] },
+    { "id": "end", "type": "motion", "purpose": "One sentence to remember", "mood": "resolve", "transition": "dissolve",
+      "lines": [ "A chatbot answers. An agent acts." ],
+      "items": [ { "id": "a", "kind": "text", "text": "A chatbot answers.", "at": [0.5, 0.36] }, { "id": "b", "kind": "text", "text": "An agent acts.", "accent": ["acts"], "size": 1.35, "at": [0.5, 0.62] } ],
+      "actions": [ { "line": 0, "do": "show", "target": "a", "sound": false }, { "line": 0, "on": "An", "do": "show", "target": "b", "sound": false } ],
+      "sounds": [ { "line": 0, "on": "acts", "sound": "impact", "gain": -5, "why": "the one word to remember" } ] }
+  ]
+}
