@@ -7,7 +7,7 @@
   uv run selfcheck.py                     all parts, side by side
   uv run selfcheck.py PART [PICTURES]     docs, recordings, shapes, motion, crash, desk, reference, or hyperframes (needs npx; not in "all")
 """
-import json, os, re, shutil, signal, subprocess, sys, tempfile, time
+import json, math, os, re, shutil, signal, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import common, cues, studio, video
@@ -58,6 +58,13 @@ def make(base, shape):
 
 
 def docs(keep=None):
+    import critic
+    shot = lambda deg, dist, fov=34: (0, [dist * math.sin(math.radians(deg)), 1, dist * math.cos(math.radians(deg))], [0, 1, 0], fov)
+    assert critic.jump(shot(0, 2), shot(10, 2.1)), "a small turn at the same size is a jump"
+    assert not critic.jump(shot(0, 2), shot(35, 2)) and not critic.jump(shot(0, 2), shot(5, 4)), "30 degrees or another size is fine"
+    skill = (HERE.parent / "SKILL.md").read_text("utf8")
+    for f in (HERE.parent / "agents").glob("*.md"):
+        assert f"agents/{f.name}" in skill, f"SKILL.md does not know {f.name}"
     for bad in ("password=hunter22x", "jane@company.com", "ghp_" + "a" * 36, "postgres://u:pw12345@db/x"):
         assert SECRET.search(bad), bad
     for ok in ("jane@example.com", "a@hotel.test", "npm run build", "http://localhost:3000/a"):

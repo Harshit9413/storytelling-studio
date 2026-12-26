@@ -15,8 +15,9 @@ By hand: `uv run scripts/studio.py --help`, `uv run scripts/video.py --help`. St
 
 It grew out of the `project-video` skill; settings files of that skill still work.
 
-- `SKILL.md` way of working and change table · `agents/` the specialists · `references/` scene language, genres, recording, tools
-- `scripts/studio.py` stages, versions, review · `scripts/video.py` media · `cues.py` what happens when · `motion.js`, `character.js` drawing · `score.py`, `sfx.py` music and effects · `align.py` word times · `qa.py` checks
+- `SKILL.md` way of working and change table · `agents/` 21 roles: a showrunner who leads, 17 makers, 3 independent critics · `references/` scene language, genres, recording, tools
+- `scripts/studio.py` stages, versions, review · `scripts/video.py` media · `cues.py` what happens when · `motion.js`, `character.js` drawing · `score.py`, `sfx.py` music and effects · `align.py` word times · `qa.py` checks · `critic.py` numbers for the critics
+- `references/lessons.md` what users corrected; `references/sources.md` where the method comes from
 - `toon3d/` 3D cartoon people with lip-sync: own page, scripts, demo settings; way of working in `agents/cartoon-3d-agent.md`
 - `scripts/selfcheck.py` tests, a few minutes; run the parts side by side to save time
 

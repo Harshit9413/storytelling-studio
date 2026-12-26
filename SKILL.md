@@ -22,6 +22,21 @@ One request in, one finished video out: story, voice, motion graphics that show 
 Do not ask what you can choose. Ask at most one round, and only for: a missing fact that no source has, a real person's consent, paid tools, or a missing reference.
 Defaults: 60-90 s, 16:9, captions on, English, mode auto. "Reel", "short", "Instagram", "status": 9:16, 30-45 s.
 
+## Who leads
+
+You are the [showrunner](agents/showrunner.md): read that page before a new video or a big change. It says how large the team is, how work is handed over, and when a critic must look. [lessons.md](references/lessons.md) holds what users corrected before; it beats the other pages.
+
+| When | Extra specialist |
+|---|---|
+| it should be funny | [comedy-writer](agents/comedy-writer.md) with the storytelling-agent |
+| 3D scenes, or many camera moves | [cinematographer](agents/cinematographer.md) |
+| characters act | [animation-director](agents/animation-director.md) |
+| for a feed, or "boring", "more engaging" | [retention-editor](agents/retention-editor.md) |
+| the user wants to post it | [packaging-agent](agents/packaging-agent.md) |
+| script, board and finished video | critics, always a **new** agent: [story](agents/story-critic.md), [pictures](agents/picture-critic.md), [facts, people, rights](agents/care-critic.md) |
+
+`uv run $S/critic.py C` measures what critics need: empty stretches, captions that run too fast, cuts that jump, sounds on the last word. At most two rounds of criticism for each gate.
+
 ## Genre and mode
 
 Genre sets the priorities ([genres.md](references/genres.md)): `educational`, `cinematic`, `documentary`, `short-form`, `showcase` (software and products), `reference`, `character` (a cartoon story about a person).
@@ -43,7 +58,7 @@ Mode sets who decides: `auto`, `guided` (the user says yes to brief, story, cast
 | storyboard | [visual-director](agents/visual-director.md), [motion-graphics-agent](agents/motion-graphics-agent.md) | items and actions; `video.py board C`, open the picture |
 | sound | [music-director](agents/music-director.md), [sound-design-agent](agents/sound-design-agent.md) | moods, sounds, palette |
 | render, join | [video-editor](agents/video-editor.md) | `video.py record C` if there are recordings, then `render C`, `join C` |
-| review | [quality-director](agents/quality-director.md) | `video.py qa C`, open **every** picture it names, fill in the review |
+| review | [quality-director](agents/quality-director.md), then the critics | `video.py qa C`, open **every** picture it names, fill in the review |
 | deliver | video-editor | `video.py export C` (refused until the review has passed) |
 
 Voice, storyboard and sound only need the script and cast: they can run side by side. For a long video give each to its own agent with the Agent tool: "Read SKILL_FOLDER/agents/X.md. Work on stage X of C. Change only the fields that page owns. Report what you decided." The settings file is one file: let such agents return their part as JSON and put it in yourself. For a short video do all the roles yourself; that is cheaper and just as good.

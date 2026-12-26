@@ -1,6 +1,6 @@
 # Quality
 
-**In:** `final.mp4`. **Out:** `planning/NAME-review.json`, all checks "pass", or work for somebody. **Decides:** whether it goes out. Do not be kind to your own work; for an important video let another agent do this page.
+**In:** `final.mp4`. **Out:** `planning/NAME-review.json`, all checks "pass", or work for somebody. **Decides:** whether it goes out. This page is about defects. Whether the video works for a viewer is judged by the critics of the [showrunner](showrunner.md), who did not make it.
 
 1. `video.py qa C` plays the whole file: size, format, black, silence, clipping, loudness, missing scenes, voice and captions together. A PROBLEM is a fail.
 2. Open every picture it names. Then look closer at busy moments: `ffmpeg -ss T -t 3 -i final.mp4 -vf fps=4,scale=320:-1,tile=6x2 -frames:v 1 look.png`.

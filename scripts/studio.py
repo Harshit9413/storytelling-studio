@@ -39,7 +39,7 @@ REVIEW = {  # check: who repairs it
     "message comes across": "storytelling-agent", "facts are right": "research-agent", "easy to follow": "storytelling-agent", "opening makes you stay": "storytelling-agent", "ending means something": "storytelling-agent",
     "every picture says what the voice says": "visual-director", "same look and same people everywhere": "visual-director", "animations can be understood": "motion-graphics-agent", "all text can be read": "motion-graphics-agent", "nothing is repeated for no reason": "visual-director",
     "voice is clear": "voice-director", "music stays under the voice": "music-director", "every effect has a reason": "sound-design-agent", "no clipping, voice and captions together": "video-editor",
-    "transitions fit": "video-editor", "pace fits": "video-editor", "no black or missing part, file plays": "video-editor", "nothing private, false or hurtful": "creative-director"}
+    "transitions fit": "video-editor", "pace fits": "video-editor", "no black or missing part, file plays": "video-editor", "nothing private, false or hurtful": "care-critic", "somebody who did not make it has judged it": "showrunner"}
 
 FORM = 'the form is ready to fill in. Run `video.py qa`, look at every picture, give each check "pass" or "fail" and the evidence, then say done again'
 
